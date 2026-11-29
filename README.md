@@ -1,4 +1,4 @@
-![](./assets/knocker-banner.webp)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43" />
 
 Knocker is a self-hosted service that provides an HTTP based "knock-knock" single-packet authorization (SPA) gateway for your Homelab with web, cli + gnome and android clients.
 it can be used as authentication for your reverse proxy like Caddy, or even on the firewall level using the FirewallD integration. It allows you to keep your services completely private, opening them up on-demand only for authorized IP addresses.
