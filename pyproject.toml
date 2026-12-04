@@ -7,19 +7,19 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.165.0",
     "pyyaml>=6.0.4",
-    "uvicorn>=0.54.0",
+    "uvicorn>=0.55.0",
 ]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.2",
+    "httpx2>=2.17.0",
     "pytest>=9.2.0",
 ]
 lint = [
     "ruff>=0.17.6",
 ]
 type = [
-    "ty>=0.0.109",
+    "ty>=1.0.0",
 ]
 
 [tool.uv]
