@@ -1,10 +1,17 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43" />
 
-Knocker is a self-hosted service that provides an HTTP based "knock-knock" single-packet authorization (SPA) gateway for your Homelab with web, cli + gnome and android clients.
-it can be used as authentication for your reverse proxy like Caddy, or even on the firewall level using the FirewallD integration. It allows you to keep your services completely private, opening them up on-demand only for authorized IP addresses.
+# Knocker
 
-This is ideal for homelab environments where you want to expose services to the internet without a persistent VPN connection, while minimizing your public-facing attack surface.
+Knocker is a self-hosted access control service for homelabs. An authenticated HTTP request (a **knock**) grants an IP address temporary access to selected services. You can knock from Android, a browser, the command line, or GNOME.
 
+## Integrations
+
+- **[Firewall mode](#firewalld-integration)** works without a reverse proxy. Knocker adds timed firewalld rules for configured TCP or UDP ports on the host. Use it for SSH, game servers, or other services. These rules do not cover ports published directly by Docker.
+- **[Reverse proxy mode](#use-knocker-with-a-reverse-proxy)** works without firewalld. Your proxy asks Knocker whether to forward each protected HTTP request. Examples include [Caddy](https://caddyserver.com/docs/caddyfile/directives/forward_auth) (`forward_auth`), [Traefik](https://doc.traefik.io/traefik/middlewares/http/forwardauth/) (`ForwardAuth`), and [Nginx](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html) (with the `auth_request` module).
+
+The repository includes a tested Caddy example. For other proxies, configure an authorization subrequest to `GET /verify` and verify that Knocker sees the correct client IP.
+
+Access applies to the source IP. Devices sharing a public IP can share the same grant, so keep service authentication enabled.
 
 ## Features
 
@@ -24,35 +31,6 @@ This is ideal for homelab environments where you want to expose services to the 
   A cli written in go with support for background knocks.
 - [Knocker-gnome](https://github.com/FarisZR/Knocker-gnome) a gnome extension built on top of the Knocker-cli.
 - [Knocker-app](https://github.com/FarisZR/knocker-app) an android app with extensive background knock support, so you never lose access.
-
-## Sequence diagram
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Caddy as Reverse Proxy (Caddy)
-    participant Knocker
-    participant Service as Protected Service
-
-    User->>Caddy: HTTP request to protected service
-    Caddy->>Knocker: GET /verify (copies X-Forwarded-For)
-    Knocker-->>Knocker: check always_allowed_ips / excluded_paths / whitelist
-    alt IP whitelisted
-        Knocker-->>Caddy: 200 OK (empty body)
-        Caddy->>Service: forward request
-        Service-->>Caddy: 200 OK
-        Caddy-->>User: 200 OK
-    else IP not whitelisted
-        Knocker-->>Caddy: 401 Unauthorized (empty body)
-        Caddy-->>User: 401 Unauthorized
-    end
-
-    Note over User,Knocker: Performing a "knock" (to add whitelist entry)
-    User->>Knocker: POST /knock (X-Api-Key, optional ip_address, ttl)
-    Knocker->>Knocker: validate API key, determine client IP
-    Knocker->>Knocker: update whitelist.json with expiry
-    Knocker-->>User: 200 OK (whitelisted_entry, expires_at, expires_in_seconds)
-```
 
 ## Deployment
 
@@ -77,13 +55,13 @@ See the [v2 release notes and upgrade guide](docs/releases/v2.0.0.md) when upgra
 ### 1. Prerequisites
 
 -   Docker and Docker Compose installed.
--   A public-facing server to run the containers (doesn't even have to be on the same server running the services! IN PROXY MODE)
+-   A server reachable by your clients. In firewall mode, Knocker needs access to firewalld on the host that filters the traffic.
 -   (Optional) Firewalld 2.0+ installed and running on the host for advanced firewall integration.
 
 1.  **Configuration**:
     - Rename `knocker.example.yaml` to `knocker.yaml`.
     - Add at least one secure, random API key to `knocker.yaml`; the example intentionally contains no usable defaults.
-    - Review the `trusted_proxies` list in `knocker.yaml`: it must contain **only the reverse proxy's own address(es)**, not its subnet. Because knocker only trusts `X-Forwarded-For` from a listed peer, a whole-subnet entry (e.g. `172.16.238.0/24`) turns *every* container on that network into an identity authority -- any one of them could claim any client IP, or whitelist arbitrary addresses with a regular key. Docker doesn't assign stable container IPs by default, so pin the proxy with `ipv4_address` / `ipv6_address` (see the commented-out `caddy` service in `docker-compose.yml`) and list those exact `/32` and `/128` addresses.
+    - If you use a proxy, review the `trusted_proxies` list in `knocker.yaml`: it must contain **only the reverse proxy's own address(es)**, not its subnet. Because knocker only trusts `X-Forwarded-For` from a listed peer, a whole-subnet entry (e.g. `172.16.238.0/24`) turns *every* container on that network into an identity authority -- any one of them could claim any client IP, or whitelist arbitrary addresses with a regular key. Docker doesn't assign stable container IPs by default, so pin the proxy with `ipv4_address` / `ipv6_address` (see the commented-out `caddy` service in `docker-compose.yml`) and list those exact `/32` and `/128` addresses.
     - Keep `whitelist.storage_path` under the app working directory, `/data`, or `/tmp`.
     - (Optional) Configure firewalld integration by setting `firewalld.enabled: true` and adjusting the related settings. **Note**: This requires the container to run as root.
 
@@ -91,12 +69,40 @@ See the [v2 release notes and upgrade guide](docs/releases/v2.0.0.md) when upgra
     ```bash
     docker compose up -d
     ```
-    This will pull the pre-built `knocker` image and start both the `knocker` and `caddy` services.
+    The supplied Compose file starts Knocker. The example Caddy service is commented out. Enable it only if you want to use that example.
 
-## Use knocker with a Reverse Proxy
+## Use Knocker with a Reverse Proxy
 
-Knocker works by acting as an auth gateway for your reverse Proxy.
-It offers a verify endpoint, to check if the requesting IP is whitelisted or not, if not it will reply with a 401 and the reverse proxy will refuse the connection.
+Configure the proxy to send a `GET /verify` authorization request before forwarding a protected request. A `200 OK` response allows the request. A `401 Unauthorized` response denies it. Forward the real client IP and restrict `server.trusted_proxies` to the proxy’s exact addresses.
+
+### Reverse proxy request flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Proxy as Reverse proxy
+    participant Knocker
+    participant Service as Protected Service
+
+    User->>Proxy: HTTP request to protected service
+    Proxy->>Knocker: GET /verify (copies X-Forwarded-For)
+    Knocker-->>Knocker: check always_allowed_ips / excluded_paths / whitelist
+    alt IP whitelisted
+        Knocker-->>Proxy: 200 OK (empty body)
+        Proxy->>Service: forward request
+        Service-->>Proxy: 200 OK
+        Proxy-->>User: 200 OK
+    else IP not whitelisted
+        Knocker-->>Proxy: 401 Unauthorized (empty body)
+        Proxy-->>User: 401 Unauthorized
+    end
+
+    Note over User,Knocker: Performing a "knock" (to add whitelist entry)
+    User->>Knocker: POST /knock (X-Api-Key, optional ip_address, ttl)
+    Knocker->>Knocker: validate API key, determine client IP
+    Knocker->>Knocker: update whitelist.json with expiry
+    Knocker-->>User: 200 OK (whitelisted_entry, expires_at, expires_in_seconds)
+```
 
 ### Caddy
 
@@ -135,7 +141,7 @@ jellyfin.your-domain.com {
 }
 ```
 
-### Authorization Failures
+#### Caddy authorization failures
 
 When a user is not whitelisted, Caddy's `forward_auth` directive will return a `401 Unauthorized` response with an empty body. 
 
@@ -145,7 +151,7 @@ When a user is not whitelisted, Caddy's `forward_auth` directive will return a `
 
 Knocker provides advanced firewall integration through firewalld, creating dynamic, time-based firewall rules that automatically expire based on the TTL specified in knock requests. This feature operates at the network level, allowing you to use knocker for non-http services like ssh or game servers.
 
-## Sequence diagram (firewalld)
+### Sequence diagram (firewalld)
 
 ```mermaid
 sequenceDiagram
@@ -253,7 +259,7 @@ This endpoint validates an API key and whitelists an IP.
 
 ### `/verify` (GET)
 
-This endpoint is used by Caddy's `forward_auth` to check if the client's IP is whitelisted. It returns `200 OK` on success and `401 Unauthorized` on failure. `X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Uri` are only trusted when the direct peer of the connection is listed in `server.trusted_proxies`. Keep that list to the reverse proxy itself (`/32` / `/128` addresses); see the deployment notes above for why broader ranges are unsafe.
+A reverse proxy calls this endpoint to check whether the client IP is allowed. It returns `200 OK` on success and `401 Unauthorized` on failure. `X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Uri` are only trusted when the direct peer of the connection is listed in `server.trusted_proxies`. Keep that list to the reverse proxy itself (`/32` / `/128` addresses); see the deployment notes above for why broader ranges are unsafe.
 
 The optional `/knock` body is empty or a strict JSON object containing only
 `ip_address` and `ttl`, limited to 4096 bytes. Authentication happens before
@@ -261,7 +267,7 @@ body parsing. Malformed JSON returns 400, oversized bodies 413, non-JSON bodies
 415, and unavailable firewall mutation capacity 503. A trusted proxy with
 missing or malformed XFF resolves to no client IP.
 
-Caddy already forwards the relevant `X-Forwarded-*` request headers to Knocker so `/verify` can make the auth decision.
+Check the forwarded client IP, host, and URI against your proxy configuration before enabling access.
 
 ## Tests
 The project includes a full test suite
