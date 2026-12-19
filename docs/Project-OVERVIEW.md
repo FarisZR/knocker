@@ -1,10 +1,15 @@
 # Knocker
 
-Knocker is a secure, configurable, and self-hosted service that provides a "knock-knock" single-packet authorization (SPA) gateway for your Homelab, it can be used as authentication for your reverse proxy like Caddy, or even on the firewall level using the FirewallD integration. It allows you to keep your services completely private, opening them up on-demand only for authorized IP addresses.
+Knocker is a self-hosted access control service for homelabs. An authenticated HTTP request (a **knock**) grants an IP address temporary access to selected services. You can knock from Android, a browser, the command line, or GNOME.
 
-This is ideal for homelab environments where you want to expose services to the internet without a persistent VPN connection, while minimizing your public-facing attack surface.
+## Integrations
 
- <!-- Placeholder for diagram -->
+- **[Firewall mode](#firewalld-integration)** works without a reverse proxy. Knocker adds timed firewalld rules for configured TCP or UDP ports on the host. Use it for SSH, game servers, or other services. These rules do not cover ports published directly by Docker.
+- **[Reverse proxy mode](#use-knocker-with-a-reverse-proxy)** works without firewalld. Your proxy asks Knocker whether to forward each protected HTTP request. Examples include [Caddy](https://caddyserver.com/docs/caddyfile/directives/forward_auth) (`forward_auth`), [Traefik](https://doc.traefik.io/traefik/middlewares/http/forwardauth/) (`ForwardAuth`), and [Nginx](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html) (with the `auth_request` module).
+
+The repository includes a tested Caddy example. For other proxies, configure an authorization subrequest to `GET /verify` and verify that Knocker sees the correct client IP.
+
+Access applies to the source IP. Devices sharing a public IP can share the same grant, so keep service authentication enabled.
 
 ## Features
 
@@ -33,30 +38,34 @@ This project uses GitHub Actions for continuous integration and deployment.
 This project is designed to be deployed as a set of Docker containers using the provided `docker-compose.yml` file. It uses the pre-built docker images with support for AMD64, Arm64 and risc-v.
 ### 1. Prerequisites
     *   Docker and Docker Compose installed.
-    *   A public-facing server to run the containers.
+    *   A server reachable by your clients. In firewall mode, Knocker needs access to firewalld on the host that filters the traffic.
     *   (Optional) Firewalld installed and running on the host for advanced firewall integration.
 
 2.  **Configuration**:
     *   Rename `knocker.example.yaml` to `knocker.yaml`.
     *   Add at least one secure, random API key to `knocker.yaml`; the example intentionally contains no usable defaults.
-    *   Review the `trusted_proxies` list in `knocker.yaml`: it must contain **only the reverse proxy's own address(es)** (`/32` / `/128`), never its subnet. Trusting a subnet would let any container on that network claim any client identity via `X-Forwarded-For`. Pin the proxy with `ipv4_address` / `ipv6_address` (see the commented-out `caddy` service in `docker-compose.yml`) and mirror those exact addresses here.
+    *   If you use a proxy, review the `trusted_proxies` list in `knocker.yaml`: it must contain **only the reverse proxy's own address(es)** (`/32` / `/128`), never its subnet. Trusting a subnet would let any container on that network claim any client identity via `X-Forwarded-For`. Pin the proxy with `ipv4_address` / `ipv6_address` (see the commented-out `caddy` service in `docker-compose.yml`) and mirror those exact addresses here.
     *   (Optional) Enable interactive documentation by setting `documentation.enabled: true` (it is disabled by default).
     *   (Optional) Configure firewalld integration by setting `firewalld.enabled: true` and adjusting the related settings. **Note**: This requires the container to run as root.
-    *   Create a `Caddyfile` in the `knocker` directory. See the "Caddy Integration" section below for examples.
+    *   Only the optional Caddy example requires a `Caddyfile`.
 
 3.  **Run the Service**:
     ```bash
     docker compose up -d
     ```
-    This will pull the pre-built `knocker` image and start both the `knocker` and `caddy` services.
+    The supplied Compose file starts Knocker. The example Caddy service is commented out. Enable it only if you want to use that example.
 
 ## Configuration (`knocker.yaml`)
 
 The service is configured entirely through the `knocker.yaml` file, an example config with all the option is in [knocker.example.yaml](./knocker.example.yaml)
 
-## Caddy Integration
+## Use Knocker with a Reverse Proxy
 
-To protect your services, you will use Caddy's `forward_auth` directive.
+Configure the proxy to send a `GET /verify` authorization request before forwarding a protected request. A `200 OK` response allows the request. A `401 Unauthorized` response denies it. Forward the real client IP and restrict `server.trusted_proxies` to the proxy’s exact addresses.
+
+### Caddy Integration
+
+This example uses Caddy’s `forward_auth` directive.
 
 1.  **Define a Reusable Snippet**: It's best practice to define a snippet in your `Caddyfile` for the auth check.
 
@@ -213,9 +222,9 @@ This endpoint validates an API key and whitelists an IP.
 
 ### `/verify` (GET)
 
-This endpoint is used by Caddy's `forward_auth` to check if the client's IP is whitelisted. It returns `200 OK` on success and `401 Unauthorized` on failure.
+A reverse proxy calls this endpoint to check whether the client IP is allowed. It returns `200 OK` on success and `401 Unauthorized` on failure.
 
-Caddy already forwards the relevant `X-Forwarded-*` request headers to Knocker so `/verify` can make the auth decision.
+Check the forwarded client IP, host, and URI against your proxy configuration before enabling access.
 
 ## Tests
 The project includes a full test suite
