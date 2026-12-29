@@ -25,8 +25,9 @@ Access applies to the source IP. Devices sharing a public IP can share the same 
 
 ### Knocker Clients
 
-- [Knocker-Web](https://github.com/FarisZR/knocker-web)
-  Static PWA web app that supports knocking(whitelisting) on reload
+[Compare clients and install Knocker](https://knocker.fariszr.com/#clients). [Website development guide](docs/website.md).
+
+- [Knocker Web](https://knocker.fariszr.com/web/) runs in your browser and can renew access on launch. [Host the client yourself](https://github.com/FarisZR/knocker-web).
 - [Knocker-CLI](https://github.com/FarisZR/knocker-cli)
   A cli written in go with support for background knocks.
 - [Knocker-gnome](https://github.com/FarisZR/Knocker-gnome) a gnome extension built on top of the Knocker-cli.

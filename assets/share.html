@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Export with pnpm exec playwright screenshot --viewport-size=1200,630 assets/share.html site/knocker-v2.png -->
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Knocker share image</title>
+		<style>
+			@font-face {
+				font-family: Inter;
+				font-weight: 100 900;
+				src: url("../site/Inter.woff2") format("woff2");
+			}
+			body {
+				margin: 0;
+				width: 1200px;
+				height: 630px;
+				position: relative;
+				font-family: Inter, sans-serif;
+				color: #f8f5eb;
+				background:
+					radial-gradient(500px 500px at 77% 55%, #27634650, transparent),
+					#0e0d09;
+			}
+			img {
+				position: absolute;
+				top: 68px;
+				left: 77px;
+				width: 254px;
+			}
+			h1 {
+				position: absolute;
+				top: 161px;
+				left: 71px;
+				margin: 0;
+				font-weight: 660;
+				font-size: 108px;
+				line-height: 0.98;
+				letter-spacing: -0.025em;
+				word-spacing: 0.045em;
+			}
+			em {
+				font-style: normal;
+				color: #ffe563;
+			}
+			p {
+				position: absolute;
+				bottom: 72px;
+				left: 77px;
+				margin: 0;
+				font-size: 36px;
+				font-weight: 520;
+				letter-spacing: -0.016em;
+				color: #e3dfd1;
+			}
+			.door {
+				top: 0;
+				left: 480px;
+				width: 720px;
+			}
+		</style>
+	</head>
+	<body>
+		<img src="../site/knocker.svg" alt="Knocker" />
+		<h1>Your apps, <br />one knock <br /><em>away.</em></h1>
+		<p>Access control without a VPN</p>
+		<img class="door" src="../site/door.svg" alt="" />
+	</body>
+</html>
