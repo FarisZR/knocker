@@ -2,7 +2,7 @@
 
 The public homepage at [knocker.fariszr.com](https://knocker.fariszr.com/) lives in [site/](../site/). Its HTML, CSS, JavaScript and assets can be served as static files. It does not initialize the client or call a Knocker API. **Install Knocker** links to the Android, Web, CLI and GNOME choices.
 
-The [Knocker Web repository](https://github.com/FarisZR/knocker-web) owns the PWA, the GitHub Pages domain and the publishing workflow. Its [Pages build](https://github.com/FarisZR/knocker-web/blob/main/scripts/build-pages.sh) copies this directory to the site root and puts the compiled browser client under `web/`. Keep internal URLs relative so the same files work below a PR preview path. The page and the client share an origin. Only use trusted scripts.
+The [Knocker Web repository](https://github.com/FarisZR/knocker-web) owns the PWA and the publishing workflow. Cloudflare Pages serves the combined site at `knocker.fariszr.com`. Its [Pages build](https://github.com/FarisZR/knocker-web/blob/main/scripts/build-pages.sh) copies this directory to the site root and puts the compiled browser client under `web/`. Keep internal URLs relative so the same files work below a PR preview path. The page and the client share an origin. Only use trusted scripts.
 
 ## Preview a change
 
@@ -20,6 +20,8 @@ The social card is [knocker-v2.png](../site/knocker-v2.png). Its [source](../ass
 
 ## Publish
 
-Merge homepage changes into this repository's `main` branch. Knocker Web checks for changes every six hours and also rebuilds on pushes to its own `main`. To publish sooner, run [Deploy to GitHub Pages](https://github.com/FarisZR/knocker-web/actions/workflows/deploy.yml) on Knocker Web's `main` branch.
+Merge homepage changes into this repository's `main` branch. Knocker Web checks for changes every six hours and also rebuilds on pushes to its own `main`. To publish sooner, run [Publish website](https://github.com/FarisZR/knocker-web/actions/workflows/deploy.yml) on Knocker Web's `main` branch.
+
+Cloudflare Pages project `knocker` follows the `cloudflare-pages` branch of `FarisZR/knocker-web`. The branch contains the static site and its PR previews. The Pages build exports the committed files with `mkdir -p out && git archive HEAD | tar -x -C out` and publishes `out/`. The custom domain points to `knocker-49a.pages.dev`. Rocket Loader is disabled for this hostname to preserve the app's script loading order.
 
 For coordinated changes, use the same branch name in both repositories. The Knocker Web PR preview picks up the matching Knocker branch if it exists. Otherwise it reads Knocker's `main`. Re-run the preview after editing the homepage. Merge the homepage before the client when changing the contract between them.
