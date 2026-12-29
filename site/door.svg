@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="480 0 720 630">
+	<defs>
+		<linearGradient id="light" x2="0" y2="1">
+			<stop stop-color="#fff1ad" />
+			<stop offset=".68" stop-color="#ffe563" />
+		</linearGradient>
+		<linearGradient id="door" x1="1" x2="0" y2=".92">
+			<stop stop-color="#1b3526" />
+			<stop offset=".78" stop-color="#0e1710" />
+		</linearGradient>
+		<radialGradient id="halo">
+			<stop stop-color="#ffde66" stop-opacity=".14" />
+			<stop offset="1" stop-color="#ffde66" stop-opacity="0" />
+		</radialGradient>
+		<path id="arch" d="M699 459V180Q699 138 741 138H940Q982 138 982 180V459Z" />
+	</defs>
+	<g stroke="#101209" stroke-width="6">
+		<use href="#arch" x="160" y="-72" fill="#123723" />
+		<use href="#arch" x="120" y="-54" fill="#185638" />
+		<use href="#arch" x="80" y="-36" fill="#23865a" />
+		<use href="#arch" x="40" y="-18" fill="#3fa978" />
+		<use href="#arch" fill="url(#light)" stroke-width="8" />
+	</g>
+	<path d="M703 454H870L706 630H492Z" fill="#ffe563" />
+	<ellipse cx="751" cy="359" rx="247" ry="346" fill="url(#halo)" />
+	<path
+		d="M979 456 833 516Q804 528 804 502V227Q804 191 837 178L930 145Q979 127 979 182Z"
+		fill="url(#door)"
+		stroke="#ffe563"
+		stroke-width="6"
+		stroke-linejoin="round"
+	/>
+	<ellipse cx="844" cy="343" rx="14" ry="15" fill="#ffe563" />
+</svg>

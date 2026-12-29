@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<link rel="icon" type="image/svg+xml" href="./knocker-icon.svg" />
+		<link rel="preload" href="./Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="manifest" href="./manifest.webmanifest" />
+		<!-- Older installed clients still launch the site root. -->
+		<script>
+			if (!location.hash && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) {
+				location.replace('./web/')
+			}
+		</script>
+		<title>Knocker – Access your self-hosted services without a VPN</title>
+		<link rel="canonical" href="https://knocker.fariszr.com/" />
+		<meta
+			name="description"
+			content="Access your self-hosted services without a VPN or a third-party proxy. Knocker by FarisZR gives your IP temporary access from your phone or browser."
+		/>
+		<meta property="og:url" content="https://knocker.fariszr.com/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Knocker – Self-hosted access control" />
+		<meta
+			property="og:description"
+			content="Give your IP temporary access to your apps and game servers. No VPN or third-party proxy required."
+		/>
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Knocker. Your apps, one knock away. Access control without a VPN. An open door casts a beam of yellow light."
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Knocker – Self-hosted access control" />
+		<meta
+			name="twitter:description"
+			content="Give your IP temporary access to your apps and game servers. No VPN or third-party proxy required."
+		/>
+		<meta name="twitter:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta
+			name="twitter:image:alt"
+			content="Knocker. Your apps, one knock away. Access control without a VPN. An open door casts a beam of yellow light."
+		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareSourceCode",
+				"@id": "https://knocker.fariszr.com/#knocker",
+				"name": "Knocker",
+				"url": "https://knocker.fariszr.com/",
+				"description": "Knocker is open-source access control for self-hosted services. One authenticated HTTP request grants temporary access to the caller’s IP address. Users keep their existing apps and sign-ins without needing a VPN or a third-party proxy.",
+				"codeRepository": "https://github.com/FarisZR/knocker",
+				"license": "https://www.apache.org/licenses/LICENSE-2.0",
+				"author": {
+					"@type": "Person",
+					"name": "FarisZR",
+					"url": "https://github.com/FarisZR"
+				},
+				"programmingLanguage": "Python",
+				"runtimePlatform": "Docker"
+			}
+		</script>
+		<link rel="stylesheet" href="./landing.css" />
+		<script defer src="./landing.js"></script>
+	</head>
+	<body id="about">
+		<header>
+			<img src="./knocker.svg" alt="Knocker" width="154" />
+			<nav aria-label="Main">
+				<a href="#how-it-works">How it works</a>
+				<a href="#faq">FAQ</a>
+				<a class="pill" href="#clients">
+					Install Knocker
+					<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+						stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M10 3v14m-6-6 6 6 6-6" />
+					</svg>
+				</a>
+			</nav>
+		</header>
+		<main>
+			<section class="intro" id="overview">
+				<h1>Your apps, <br />one knock <br /><em>away.</em></h1>
+				<p>Control access to your <span>self-hosted</span> services without a VPN or a <span>third-party</span> proxy.</p>
+				<a class="learn" href="https://github.com/FarisZR/knocker#deployment">
+					Set up Knocker
+					<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+						stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M4 16 16 4M5 4h11v11" />
+					</svg>
+				</a>
+				<img class="door" src="./door.svg" width="720" height="630" alt="" />
+			</section>
+			<div class="band">
+				<section class="how" id="how-it-works">
+					<div>
+						<h2>How Knocker works.</h2>
+						<div class="steps">
+							<button aria-pressed="false">
+								<small>01</small><b>Knock once</b>
+								<span>
+									Your client sends one authenticated HTTP request to your
+									Knocker server. The server allows your IP for a limited time.
+								</span>
+							</button>
+							<button aria-pressed="true">
+								<small>02</small><b>Open your apps</b>
+								<span>
+									Sync files, play a game or check on a coding agent. Your apps
+									connect as usual and keep their own sign-ins.
+								</span>
+							</button>
+							<button aria-pressed="false">
+								<small>03</small><b>Let access expire</b>
+								<span>
+									Knocker removes your IP from the temporary allowlist when time
+									runs out. Renew if you need longer.
+								</span>
+							</button>
+						</div>
+					</div>
+					<div class="demo" data-state="1" aria-live="polite">
+						<div class="clock">
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 100 100"
+								fill="none"
+								stroke-width="2.7"
+							>
+								<circle cx="50" cy="50" r="47" stroke="#363528" />
+								<circle
+									id="arc"
+									cx="50"
+									cy="50"
+									r="47"
+									stroke="currentColor"
+									stroke-linecap="round"
+									pathLength="100"
+									stroke-dasharray="100"
+									stroke-dashoffset="18"
+								/></svg
+							><strong>49:12</strong>
+						</div>
+						<div class="status">203.0.113.42 · Allowed</div>
+					</div>
+				</section>
+			</div>
+			<div class="band modes" id="integrations">
+				<section>
+					<h2>What can I protect?</h2>
+					<div class="pair">
+						<article>
+							<div class="kicker">01 &nbsp; / &nbsp; TCP + UDP</div>
+							<h3>Games and server tools</h3>
+							<p>
+								Let friends join your game for the evening or connect to a
+								development box over SSH. In firewall mode, Knocker adds timed
+								rules for the ports you choose on the host.
+							</p>
+							<a href="https://github.com/FarisZR/knocker#firewalld-integration"
+								>Set up firewall access
+								<svg
+									aria-hidden="true"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M5 19 19 5M6 5h13v13" /></svg
+							></a>
+						</article>
+						<article>
+							<div class="kicker">02 &nbsp; / &nbsp; HTTP</div>
+							<h3>Web apps and APIs</h3>
+							<p>
+								Use the Nextcloud app on your phone or open a remote coding
+								agent’s dashboard. In reverse proxy mode, your proxy checks the
+								IP with Knocker before forwarding each request.
+							</p>
+							<a
+								href="https://github.com/FarisZR/knocker#use-knocker-with-a-reverse-proxy"
+								>See proxy options
+								<svg
+									aria-hidden="true"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M5 19 19 5M6 5h13v13" /></svg
+							></a>
+						</article>
+					</div>
+				</section>
+			</div>
+			<section class="clients" id="clients">
+				<h2>Choose your <br /><em>Knocker client.</em></h2>
+				<div class="rows">
+					<a
+						href="https://play.google.com/store/apps/details?id=com.fariszr.knocker"
+						><i
+							><svg
+								aria-hidden="true"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"
+								/></svg></i
+						><b>Android</b
+						><span
+							>Turn on auto-renew to keep access when you switch from Wi-Fi to
+							mobile data.</span
+						><svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 19 19 5M6 5h13v13" /></svg
+					></a>
+					<a href="./web/"
+						><i
+							><svg
+								aria-hidden="true"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M2 12h20M12 2q-8 10 0 20 8-10 0-20"
+								/></svg></i
+						><b>Web</b
+						><span>Knock from your browser or install the web app for quicker access.</span
+						><svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M4 12h16m-7-7 7 7-7 7" /></svg
+					></a>
+					<a href="https://github.com/FarisZR/knocker-cli"
+						><i
+							><svg
+								aria-hidden="true"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M4 5l7 7-7 7m9 0h8" /></svg></i
+						><b>CLI</b
+						><span
+							>Run a single command or keep access active with a background
+							service.</span
+						><svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 19 19 5M6 5h13v13" /></svg
+					></a>
+					<a href="https://github.com/FarisZR/knocker-gnome"
+						><i
+							><svg
+								aria-hidden="true"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M2 4h20v13H2zM12 17v4m-5 0h10" /></svg></i
+						><b>GNOME</b
+						><span
+							>Control the Knocker CLI service from your desktop’s Quick
+							Settings.</span
+						><svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 19 19 5M6 5h13v13" /></svg
+					></a>
+				</div>
+			</section>
+			<section class="faq" id="faq">
+				<h2>Before you <br /><em>set up.</em></h2>
+				<div>
+					<details id="vpn" open>
+						<summary><h3>When can I use Knocker instead of a VPN?</h3></summary>
+						<p>
+							Use Knocker for access control when you can already reach your
+							self-hosted services. Keep HTTPS and your usual sign-ins.
+							Knocker can’t bring an unreachable server online. If you need a
+							private route to a server behind NAT, a VPN such as Tailscale or a
+							tunnel may be a better fit.
+						</p>
+					</details>
+					<details id="privacy">
+						<summary>
+							<h3>Why use Knocker instead of Cloudflare Tunnel?</h3>
+						</summary>
+						<p>
+							Knocker runs on your existing servers. Your firewall or reverse
+							proxy controls which IPs can connect, so you don’t need to change
+							your apps or how you sign in.
+						</p>
+						<p>
+							Your phone can upload a photo directly to your server over HTTPS.
+							Your reverse proxy checks your IP with Knocker, then forwards
+							the photo to Nextcloud. Knocker never receives the file, and no
+							third party needs to decrypt it.
+						</p>
+						<p>
+							When you publish a web app through Cloudflare Tunnel, Cloudflare’s
+							proxy decrypts and forwards HTTPS requests. If your server is
+							already reachable, you can connect directly and still use
+							<a href="https://developers.cloudflare.com/dns/proxy-status/"
+								>Cloudflare for DNS only</a
+							>.
+						</p>
+					</details>
+					<details id="knock">
+						<summary><h3>What does a knock do?</h3></summary>
+						<p>
+							A knock is an authenticated HTTP request (<code>POST /knock</code>).
+							Your server adds your current IP to a temporary allowlist for the
+							services you’ve configured. The API key sets the maximum duration.
+							You can request a shorter time when you knock.
+						</p>
+					</details>
+					<details id="shared-ip">
+						<summary><h3>Can I knock on my phone and use another device?</h3></summary>
+						<p>
+							Yes, if both devices reach your server from the same public IP.
+							For example, knock from your phone on the same Wi-Fi as your TV,
+							then open your usual media app. Anyone sharing that public IP can
+							pass the same check, so keep authentication enabled on each service.
+						</p>
+					</details>
+					<details id="agents">
+						<summary><h3>Can I use Knocker with a self-hosted AI agent?</h3></summary>
+						<p>
+							You can put an IP check in front of an authenticated dashboard
+							for your coding agents. Knock from your phone, open the dashboard
+							and sign in as usual. Keep device pairing, user permissions and
+							approval prompts in place, especially for agents that can run
+							commands or edit files.
+						</p>
+					</details>
+					<details id="standalone">
+						<summary><h3>Do I need a specific reverse proxy or firewall?</h3></summary>
+						<p>
+							Choose the integration that fits your service. For HTTP, a reverse
+							proxy can call <code>GET /verify</code> with the client IP. Examples
+							include Nginx with <code>auth_request</code>, Traefik and Caddy.
+							This works without firewalld. For TCP or UDP ports on the host,
+							Knocker supports firewalld without a reverse proxy.
+						</p>
+					</details>
+					<details id="firewall">
+						<summary><h3>Does firewall mode cover ports published by Docker?</h3></summary>
+						<p>
+							No. The firewalld integration protects selected host ports.
+							Ports published directly by Docker are outside its scope.
+							<a href="https://github.com/FarisZR/knocker#firewalld-integration"
+								>Check the firewall requirements</a
+							>
+						</p>
+					</details>
+					<details id="network">
+						<summary>
+							<h3>What happens when I switch from Wi-Fi to mobile data?</h3>
+						</summary>
+						<p>
+							If your public IP changes, the old grant won’t cover the new address.
+							The Android app can knock again automatically. In the web client,
+							knock again from the new network.
+						</p>
+					</details>
+					<details id="mobile">
+						<summary><h3>What has to stay running on my phone?</h3></summary>
+						<p>
+							After a manual knock you can close Knocker. Your server keeps
+							track of the time left, so your phone doesn’t need to maintain a
+							VPN connection. On Android, optional auto-renew runs in the
+							background and knocks again before access expires or when your
+							public IP changes.
+						</p>
+					</details>
+					<details id="web">
+						<summary><h3>How do I use Knocker Web?</h3></summary>
+						<p>
+							<a href="./web/">Open the web client</a>, select
+							<strong>Set up a server</strong> and enter your Knocker server URL.
+							Paste your API key into <strong>API token</strong>. Leave the IP
+							field blank for your current address and choose
+							<strong>Save and knock</strong>.
+						</p>
+						<p>
+							Knocker Web saves your last successful connection, including the
+							API key, in your browser’s local storage. The browser won’t attach
+							it to page requests as a cookie. Scripts on the site can still read
+							the key, so use a trusted device and site or
+							<a href="https://github.com/FarisZR/knocker-web"
+								>host Knocker Web yourself</a
+							>. Clear site data to remove the saved connection.
+						</p>
+						<p>
+							To see the time left without renewing, use a saved v2 connection
+							with <strong>Auto-knock on page load</strong> off and select
+							<strong>Check current IP</strong>. This checks only your current
+							IP’s dynamic grant. <strong>Renew</strong> sends a new knock.
+						</p>
+					</details>
+					<details id="install">
+						<summary><h3>What does it cost to self-host Knocker?</h3></summary>
+						<p>
+							The open-source Knocker server costs $0 in license fees under the
+							<a href="https://github.com/FarisZR/knocker/blob/HEAD/LICENSE"
+								>Apache 2.0 license</a
+							>. You provide hosting and a reachable HTTPS endpoint. Deploy with
+							Docker Compose and configure an API key for your client.
+							<a href="https://github.com/FarisZR/knocker#deployment"
+								>Deployment guide</a
+							>
+						</p>
+					</details>
+				</div>
+			</section>
+			<div class="yellow" id="setup">
+				<section class="start">
+					<div>
+						<h2>Set up your server.</h2>
+						<p>
+							Deploy Knocker with Docker Compose, then choose where to check
+							access for your services.
+						</p>
+					</div>
+					<a class="pill" href="https://github.com/FarisZR/knocker#deployment"
+						>Setup guide
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 19 19 5M6 5h13v13" /></svg
+					></a>
+				</section>
+			</div>
+		</main>
+		<footer>
+			<img src="./knocker.svg" alt="Knocker" /><a
+				href="https://github.com/FarisZR/knocker"
+				>GitHub
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M5 19 19 5M6 5h13v13" /></svg></a
+			><a href="#about"
+				>Back to top
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M12 20V4m-7 7 7-7 7 7" /></svg
+			></a>
+		</footer>
+	</body>
+</html>
