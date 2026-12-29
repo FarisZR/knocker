@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://knocker.fariszr.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>https://knocker.fariszr.com/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/access-without-vpn/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/knocker-vs-tailscale/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/cloudflare-tunnel-alternative/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/homelab-access-control/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/self-hosted-ai-agents/</loc></url>
+	<url><loc>https://knocker.fariszr.com/guides/game-server-allowlist/</loc></url>
+</urlset>

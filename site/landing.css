@@ -485,6 +485,7 @@ footer img {
 		flex-wrap: wrap;
 	}
 }
+.guides,
 .faq {
 	display: grid;
 	grid-template-columns: 34% 1fr;
@@ -492,6 +493,7 @@ footer img {
 	padding: 80px 0 96px;
 	border-top: 1px solid #353124;
 }
+.guides h2,
 .faq h2 {
 	font-size: clamp(38px, 4.4vw, 60px);
 }
@@ -547,10 +549,12 @@ footer img {
 	color: #f8f5eb;
 }
 @media (max-width: 760px) {
+	.guides,
 	.faq {
 		display: block;
 		padding: 52px 0 64px;
 	}
+	.guides h2,
 	.faq h2 {
 		margin-bottom: 36px;
 	}
@@ -622,4 +626,46 @@ footer svg {
 	.modes section {
 		padding-top: 60px;
 	}
+}
+
+nav .pill:focus-visible {
+	outline-color: var(--y);
+}
+.intro p a {
+	color: var(--y);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.guides ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.guides a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	padding-block: 20px;
+	font-size: clamp(18px, 1.65vw, 23px);
+	line-height: 1.35;
+	font-weight: 560;
+	letter-spacing: -0.025em;
+	border-bottom: 1px solid #383427;
+}
+.guides li:first-child a {
+	padding-top: 0;
+}
+.guides a::after {
+	content: "";
+	flex: none;
+	width: 11px;
+	height: 11px;
+	margin-right: 6px;
+	border: solid var(--y);
+	border-width: 2px 2px 0 0;
+	transform: rotate(45deg);
+}
+.guides a:hover {
+	color: var(--y);
 }

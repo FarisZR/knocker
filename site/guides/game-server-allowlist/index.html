@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Temporary IP allowlisting for game servers | Knocker</title>
+		<meta name="description" content="Let friends join a self-hosted game for the evening with timed IP grants. Check TCP and UDP ports, Docker publishing and reconnects after expiry." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/game-server-allowlist/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/game-server-allowlist/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Give friends temporary game server access" />
+		<meta property="og:description" content="Let friends join a self-hosted game for the evening with timed IP grants. Check TCP and UDP ports, Docker publishing and reconnects after expiry." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/game-server-allowlist/#page",
+				"url": "https://knocker.fariszr.com/guides/game-server-allowlist/",
+				"name": "Give friends temporary game server access",
+				"description": "Let friends join a self-hosted game for the evening with timed IP grants. Check TCP and UDP ports, Docker publishing and reconnects after expiry.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Give friends temporary <em>game server access</em></h1>
+				<p>Friends can knock before joining, then use the game’s normal address and client. For a game listening on a host TCP or UDP port, Knocker can add a timed firewalld rule for each player’s public IP.</p>
+
+				<h2>Check how the game is hosted</h2>
+				<p>Find the game’s actual listening ports and protocols, including any query or voice ports you need. The host running firewalld must filter those connections. You also need a reachable knock endpoint and a network route to the game server.</p>
+				<p><strong>Using a Docker port mapping?</strong> Knocker’s host rules don’t cover ports published directly by Docker. Check <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">Docker’s packet filtering behavior</a> before relying on host rules.</p>
+
+				<h2>Plan a two-hour session</h2>
+				<ol>
+					<li>Follow the <a href="https://github.com/FarisZR/knocker#firewalld-integration">firewalld setup guide</a>. Limit the monitored ports to the services this group should reach. A successful knock can open every monitored port in that configuration.</li>
+					<li>Give each friend a separate key with <code>allow_remote_whitelist</code> set to <code>false</code> and <code>max_ttl</code> set to <code>7200</code> seconds. Keep the game’s own account controls and player allowlist enabled.</li>
+					<li>Ask each player to knock from the same internet connection the game uses. A phone on cellular data usually has a different address from a PC on home broadband.</li>
+				</ol>
+				<p>The time limit applies to a single grant. A player with a valid key can knock again. For a one-off event, retire the key after play and allow for any remaining grant time.</p>
+
+				<h2>Test before inviting everyone</h2>
+				<p>Try joining from outside the server’s network before a knock, during a short test grant and again after expiry. Use a fresh connection each time. If a browser knock succeeds but the game still fails, compare the IP version used by each and double-check the game’s UDP and TCP requirements.</p>
+				<p>Hosting other services on the same machine? Review <a href="../homelab-access-control/">how to separate access to your homelab</a> before sharing a key.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>

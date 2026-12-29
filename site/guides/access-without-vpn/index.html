@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Access self-hosted apps without a VPN | Knocker</title>
+		<meta name="description" content="Use Knocker from your phone or browser to give your current IP temporary access, then open Nextcloud or your media app as usual." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/access-without-vpn/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/access-without-vpn/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Access self-hosted apps without a VPN" />
+		<meta property="og:description" content="Use Knocker from your phone or browser to give your current IP temporary access, then open Nextcloud or your media app as usual." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/access-without-vpn/#page",
+				"url": "https://knocker.fariszr.com/guides/access-without-vpn/",
+				"name": "Access self-hosted apps without a VPN",
+				"description": "Use Knocker from your phone or browser to give your current IP temporary access, then open Nextcloud or your media app as usual.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Access self-hosted apps <em>without a VPN</em></h1>
+				<p>Say you want to open Nextcloud from a new Wi-Fi network. If your server already has a reachable HTTPS address, one knock can let you use the regular Nextcloud app for the next hour.</p>
+
+				<h2>Check whether your server is reachable</h2>
+				<p>You need a route to both the knock endpoint and the service you want to use. A public hostname alone won’t get you through carrier-grade NAT. If your server is only reachable on your home LAN, consider a <a href="../knocker-vs-tailscale/">private network</a> or a <a href="../cloudflare-tunnel-alternative/">tunnel</a> first.</p>
+
+				<h2>Set up the server once</h2>
+				<p><a href="https://github.com/FarisZR/knocker#deployment">Deploy Knocker</a> and give your phone a key limited to its own IP. For Nextcloud, have your existing HTTPS reverse proxy <a href="https://github.com/FarisZR/knocker#use-knocker-with-a-reverse-proxy">ask Knocker for permission</a> before forwarding requests. Leave the knock endpoint reachable from outside the allowlist. Keep Nextcloud’s sign-in enabled.</p>
+
+				<h2>Try it from your phone</h2>
+				<ol>
+					<li>Turn off home Wi-Fi. On mobile data, try a fresh request to Nextcloud. Confirm the proxy denies it before you knock.</li>
+					<li>Open <a href="../../web/">Knocker Web</a> on a trusted device. Select <strong>Set up a server</strong>, enter the HTTPS endpoint and API token, and leave the IP field empty. Request 3,600 seconds for one hour.</li>
+					<li>Choose <strong>Save and knock</strong>. Check the granted time. The server may shorten it to the key’s limit.</li>
+					<li>Open Nextcloud and sync a file. You can close the Knocker client while the grant is active.</li>
+				</ol>
+				<p>The web client remembers your key in this browser. You can also <a href="https://github.com/FarisZR/knocker-web#self-hosting">host the client yourself</a> or <a href="../../#clients">choose a native client</a>.</p>
+
+				<h2>What if my phone works but my TV doesn’t?</h2>
+				<p>A grant follows the public IP that your server sees. A phone and TV sharing the same public IPv4 address can use one grant. If your phone uses mobile data or each device has its own IPv6 address, the addresses may differ. Check the addresses before extending the timer.</p>
+				<p>When you change networks, knock again from the new connection. To test expiry, turn off automatic renewal, let the timer run out and make a fresh request.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>

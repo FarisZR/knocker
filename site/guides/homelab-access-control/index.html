@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Access control for a public-facing homelab | Knocker</title>
+		<meta name="description" content="Choose a reverse proxy or host firewall for each service. Test denied requests, temporary access, shared IPs and expiry before relying on the setup." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/homelab-access-control/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/homelab-access-control/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Protect a public-facing homelab" />
+		<meta property="og:description" content="Choose a reverse proxy or host firewall for each service. Test denied requests, temporary access, shared IPs and expiry before relying on the setup." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/homelab-access-control/#page",
+				"url": "https://knocker.fariszr.com/guides/homelab-access-control/",
+				"name": "Protect a public-facing homelab",
+				"description": "Choose a reverse proxy or host firewall for each service. Test denied requests, temporary access, shared IPs and expiry before relying on the setup.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Protect a <em>public-facing homelab</em></h1>
+				<p>Start with one service. Decide where a connection can be denied, then check every route to that service. A proxy rule on a hostname is little help if the same app is still reachable directly on a different port.</p>
+
+				<h2>Choose where to check the IP</h2>
+				<dl>
+					<dt>HTTP apps and APIs</dt>
+					<dd>Use an <a href="https://github.com/FarisZR/knocker#use-knocker-with-a-reverse-proxy">authorization check on your reverse proxy</a>. For example, Nginx can call <code>GET /verify</code> before forwarding a request. Keep the upstream app reachable only through the intended proxy.</dd>
+					<dt>Services listening on host TCP or UDP ports</dt>
+					<dd>Use the <a href="https://github.com/FarisZR/knocker#firewalld-integration">firewalld integration</a> on the host that filters the traffic. Check which ports and address families the rules cover. Ports published directly by Docker are outside this integration’s coverage.</dd>
+				</dl>
+
+				<h2>Keep a way back in</h2>
+				<p>Keep a separate management connection and a route to the authenticated knock endpoint. A rule that blocks the only way to knock can lock you out. Start with a low-risk service and a short test grant.</p>
+				<p>For a proxy, trust only its actual peer addresses in <code>server.trusted_proxies</code>. Configure it to supply the real client IP. Check that unrelated clients appear as different addresses when connecting from different networks.</p>
+
+				<h2>Test from two networks</h2>
+				<ol>
+					<li><strong>Before a knock,</strong> try a new connection from home Wi-Fi and one from mobile data. Both should be denied if neither address has an existing grant or exception.</li>
+					<li><strong>After a knock on mobile data,</strong> the phone should reach the app’s login. A device on the other public IP should still be denied.</li>
+					<li><strong>After expiry,</strong> start a new connection from the phone with auto-renewal off. Confirm the service denies it again. Repeat over IPv6 if you publish an IPv6 address.</li>
+				</ol>
+				<p>Keep authentication on every service. People behind the same public IP can share a network grant. For an interactive service, also check <a href="../self-hosted-ai-agents/">how existing sessions behave</a> when access expires.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>

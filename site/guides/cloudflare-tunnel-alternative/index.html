@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Knocker vs Cloudflare Tunnel for private apps</title>
+		<meta name="description" content="Follow a Nextcloud upload through your own reverse proxy or Cloudflare Tunnel. See where HTTPS ends and when you need an outbound tunnel." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/cloudflare-tunnel-alternative/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/cloudflare-tunnel-alternative/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Knocker or Cloudflare Tunnel?" />
+		<meta property="og:description" content="Follow a Nextcloud upload through your own reverse proxy or Cloudflare Tunnel. See where HTTPS ends and when you need an outbound tunnel." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/cloudflare-tunnel-alternative/#page",
+				"url": "https://knocker.fariszr.com/guides/cloudflare-tunnel-alternative/",
+				"name": "Knocker or Cloudflare Tunnel?",
+				"description": "Follow a Nextcloud upload through your own reverse proxy or Cloudflare Tunnel. See where HTTPS ends and when you need an outbound tunnel.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Knocker or <em>Cloudflare Tunnel?</em></h1>
+				<p>If your server is already reachable and you want HTTPS to end on infrastructure you control, Knocker can restrict access without putting a third-party proxy in the app’s traffic path.</p>
+
+				<h2>Who handles a Nextcloud photo?</h2>
+				<p><strong>With Knocker and your own reverse proxy,</strong> the phone connects to your proxy over HTTPS. The proxy checks the source IP with Knocker before forwarding the upload to Nextcloud. Keep the authorization request separate from the upload so only the access check reaches Knocker.</p>
+				<p><strong>With a public HTTPS hostname on Cloudflare Tunnel,</strong> the browser or app establishes TLS with Cloudflare’s edge. Cloudflare can process the HTTP request before sending it through the tunnel to your server. Separate application-level encryption, if used, still protects the encrypted content.</p>
+				<p>Cloudflare documents how <a href="https://developers.cloudflare.com/ssl/edge-certificates/">edge certificates</a> and <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/">outbound tunnel connections</a> work.</p>
+
+				<h2>When a tunnel is the better fit</h2>
+				<p>If you can’t accept inbound connections, a tunnel can publish an app using an outbound connection from your network. Knocker makes an access decision for traffic that can already reach you. It won’t create an inbound route through carrier-grade NAT or hide your public IP.</p>
+
+				<h2>Can I still use Cloudflare DNS?</h2>
+				<p>Yes. A <a href="https://developers.cloudflare.com/dns/proxy-status/">DNS-only record</a> can point to your server without sending the app’s HTTPS traffic through Cloudflare. You’re responsible for certificates, network exposure and availability on that server.</p>
+				<p>The Knocker website and hosted web client run on Cloudflare Pages. Where you download the client is separate from how your private apps are served. You can also <a href="https://github.com/FarisZR/knocker-web#self-hosting">host Knocker Web yourself</a>.</p>
+				<p>Before switching an existing service, <a href="../homelab-access-control/">test the new access checks</a> on a separate hostname. Keep a working management route until the tests pass.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>

@@ -49,20 +49,55 @@
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
-				"@type": "SoftwareSourceCode",
-				"@id": "https://knocker.fariszr.com/#knocker",
-				"name": "Knocker",
-				"url": "https://knocker.fariszr.com/",
-				"description": "Knocker is open-source access control for self-hosted services. One authenticated HTTP request grants temporary access to the caller’s IP address. Users keep their existing apps and sign-ins without needing a VPN or a third-party proxy.",
-				"codeRepository": "https://github.com/FarisZR/knocker",
-				"license": "https://www.apache.org/licenses/LICENSE-2.0",
-				"author": {
-					"@type": "Person",
-					"name": "FarisZR",
-					"url": "https://github.com/FarisZR"
-				},
-				"programmingLanguage": "Python",
-				"runtimePlatform": "Docker"
+				"@graph": [
+					{
+						"@type": "WebSite",
+						"@id": "https://knocker.fariszr.com/#website",
+						"name": "Knocker",
+						"url": "https://knocker.fariszr.com/",
+						"inLanguage": "en",
+						"about": {
+							"@id": "https://knocker.fariszr.com/#software"
+						}
+					},
+					{
+						"@type": "SoftwareApplication",
+						"@id": "https://knocker.fariszr.com/#software",
+						"name": "Knocker",
+						"url": "https://knocker.fariszr.com/",
+						"description": "Knocker is open-source access control for self-hosted services. One authenticated HTTP request grants temporary access to the caller’s IP address. Users keep their existing apps and sign-ins without needing a VPN or a third-party proxy.",
+						"applicationCategory": "SecurityApplication",
+						"operatingSystem": "Linux",
+						"softwareRequirements": "Docker Compose",
+						"license": "https://www.apache.org/licenses/LICENSE-2.0",
+						"isAccessibleForFree": true,
+						"offers": {
+							"@type": "Offer",
+							"price": 0,
+							"priceCurrency": "USD",
+							"url": "https://github.com/FarisZR/knocker#deployment"
+						}
+					},
+					{
+						"@type": "SoftwareSourceCode",
+						"@id": "https://knocker.fariszr.com/#knocker",
+						"name": "Knocker",
+						"url": "https://knocker.fariszr.com/",
+						"description": "Knocker is open-source access control for self-hosted services. One authenticated HTTP request grants temporary access to the caller’s IP address. Users keep their existing apps and sign-ins without needing a VPN or a third-party proxy.",
+						"codeRepository": "https://github.com/FarisZR/knocker",
+						"license": "https://www.apache.org/licenses/LICENSE-2.0",
+						"author": {
+							"@type": "Person",
+							"name": "FarisZR",
+							"url": "https://github.com/FarisZR"
+						},
+						"programmingLanguage": "Python",
+						"runtimePlatform": "Docker",
+						"targetProduct": {
+							"@id": "https://knocker.fariszr.com/#software"
+						}
+					}
+				]
 			}
 		</script>
 		<link rel="stylesheet" href="./landing.css" />
@@ -70,9 +105,10 @@
 	</head>
 	<body id="about">
 		<header>
-			<img src="./knocker.svg" alt="Knocker" width="154" />
+			<img src="./knocker.svg" alt="Knocker" width="154" height="27" />
 			<nav aria-label="Main">
 				<a href="#how-it-works">How it works</a>
+				<a href="#guides">Guides</a>
 				<a href="#faq">FAQ</a>
 				<a class="pill" href="#clients">
 					Install Knocker
@@ -86,7 +122,7 @@
 		<main>
 			<section class="intro" id="overview">
 				<h1>Your apps, <br />one knock <br /><em>away.</em></h1>
-				<p>Control access to your <span>self-hosted</span> services without a VPN or a <span>third-party</span> proxy.</p>
+				<p>Knocker gives your IP temporary access to your <span>self-hosted</span> services without a VPN or a <span>third-party</span> proxy.</p>
 				<a class="learn" href="https://github.com/FarisZR/knocker#deployment">
 					Set up Knocker
 					<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor"
@@ -318,6 +354,17 @@
 					></a>
 				</div>
 			</section>
+			<section class="guides" id="guides">
+				<h2>Knocker <br /><em>guides.</em></h2>
+				<ul>
+					<li><a href="./guides/access-without-vpn/">Access self-hosted apps without a VPN</a></li>
+					<li><a href="./guides/knocker-vs-tailscale/">Knocker or Tailscale for your homelab?</a></li>
+					<li><a href="./guides/cloudflare-tunnel-alternative/">Keep app traffic off a third-party proxy</a></li>
+					<li><a href="./guides/homelab-access-control/">Protect a public-facing homelab</a></li>
+					<li><a href="./guides/self-hosted-ai-agents/">Control access to a remote AI agent</a></li>
+					<li><a href="./guides/game-server-allowlist/">Give friends temporary game server access</a></li>
+				</ul>
+			</section>
 			<section class="faq" id="faq">
 				<h2>Before you <br /><em>set up.</em></h2>
 				<div>
@@ -329,6 +376,7 @@
 							Knocker can’t bring an unreachable server online. If you need a
 							private route to a server behind NAT, a VPN such as Tailscale or a
 							tunnel may be a better fit.
+							<a href="./guides/knocker-vs-tailscale/">Compare Knocker and Tailscale</a>.
 						</p>
 					</details>
 					<details id="privacy">
@@ -353,6 +401,7 @@
 							<a href="https://developers.cloudflare.com/dns/proxy-status/"
 								>Cloudflare for DNS only</a
 							>.
+							<a href="./guides/cloudflare-tunnel-alternative/">See where HTTPS traffic goes</a>.
 						</p>
 					</details>
 					<details id="knock">
@@ -381,6 +430,7 @@
 							and sign in as usual. Keep device pairing, user permissions and
 							approval prompts in place, especially for agents that can run
 							commands or edit files.
+							<a href="./guides/self-hosted-ai-agents/">Protect a remote agent dashboard</a>.
 						</p>
 					</details>
 					<details id="standalone">
@@ -489,7 +539,7 @@
 			</div>
 		</main>
 		<footer>
-			<img src="./knocker.svg" alt="Knocker" /><a
+			<img src="./knocker.svg" alt="Knocker" width="124" height="22" /><a
 				href="https://github.com/FarisZR/knocker"
 				>GitHub
 				<svg
