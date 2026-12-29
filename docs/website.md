@@ -10,6 +10,8 @@ Each guide in [site/guides/](../site/guides/) is static HTML with a trailing-sla
 
 Cloudflare Pages uses the top-level [404.html](../site/404.html) to return HTTP 404 for unknown paths. Its links start at the domain root so they work at any depth. The [headers file](../site/_headers) sets `X-Robots-Tag: noindex` on PR previews and the alternate Pages hostname. Allow crawlers to fetch those URLs so they can see the header.
 
+Bing Webmaster Tools verifies the domain at [BingSiteAuth.xml](https://knocker.fariszr.com/BingSiteAuth.xml). Keep [the verification file](../site/BingSiteAuth.xml) at the site root with its original filename and contents.
+
 Run `uv run pytest tests/test_website.py` to check links, assets, metadata and the sitemap. After publication, check each sitemap URL for HTTP 200 on the custom domain, a missing path for HTTP 404 and a preview for the noindex header.
 
 ## Preview a change
