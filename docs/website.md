@@ -4,6 +4,14 @@ The public homepage at [knocker.fariszr.com](https://knocker.fariszr.com/) lives
 
 The [Knocker Web repository](https://github.com/FarisZR/knocker-web) owns the PWA and the publishing workflow. Cloudflare Pages serves the combined site at `knocker.fariszr.com`. Its [Pages build](https://github.com/FarisZR/knocker-web/blob/main/scripts/build-pages.sh) copies this directory to the site root and puts the compiled browser client under `web/`. Keep internal URLs relative so the same files work below a PR preview path. The page and the client share an origin. Only use trusted scripts.
 
+## Search and guides
+
+Each guide in [site/guides/](../site/guides/) is static HTML with a trailing-slash canonical URL. Link new guides from the homepage, give them a distinct title and description, and include each URL once in [sitemap.xml](../site/sitemap.xml). Use relative links for navigation. Keep the web client, previews, fragments and error pages out of the sitemap. The homepage identifies the website, application and source code in JSON-LD. Each guide references the same website and application identifiers.
+
+Cloudflare Pages uses the top-level [404.html](../site/404.html) to return HTTP 404 for unknown paths. Its links start at the domain root so they work at any depth. The [headers file](../site/_headers) sets `X-Robots-Tag: noindex` on PR previews and the alternate Pages hostname. Allow crawlers to fetch those URLs so they can see the header.
+
+Run `uv run pytest tests/test_website.py` to check links, assets, metadata and the sitemap. After publication, check each sitemap URL for HTTP 200 on the custom domain, a missing path for HTTP 404 and a preview for the noindex header.
+
 ## Preview a change
 
 Edit the homepage in this repository. For a quick content check run `python -m http.server --bind 127.0.0.1 --directory site`. For the complete site, check out both projects side by side and run the following from the Knocker Web checkout with Node, pnpm, Bash and jq installed.

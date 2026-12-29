@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Remote access to self-hosted AI agents | Knocker</title>
+		<meta name="description" content="Limit which IPs can reach your agent dashboard. Keep pairing, approvals and session controls in place, and test reconnects after a grant expires." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/self-hosted-ai-agents/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/self-hosted-ai-agents/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Remote access to self-hosted AI agents" />
+		<meta property="og:description" content="Limit which IPs can reach your agent dashboard. Keep pairing, approvals and session controls in place, and test reconnects after a grant expires." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/self-hosted-ai-agents/#page",
+				"url": "https://knocker.fariszr.com/guides/self-hosted-ai-agents/",
+				"name": "Remote access to self-hosted AI agents",
+				"description": "Limit which IPs can reach your agent dashboard. Keep pairing, approvals and session controls in place, and test reconnects after a grant expires.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Remote access to <em>self-hosted AI agents</em></h1>
+				<p>A knock can let you reach a coding agent’s dashboard from your phone for ten minutes. The dashboard should still decide who can sign in, see a run or approve a command.</p>
+
+				<h2>Cover the dashboard and its API</h2>
+				<p>Trace the endpoints your client actually uses. A web UI might load at one hostname, request run logs from another and stream updates over a WebSocket. Put the IP check on every route you intend to restrict, including the initial connection to the stream.</p>
+				<p>For an HTTPS dashboard, configure your <a href="https://github.com/FarisZR/knocker#use-knocker-with-a-reverse-proxy">reverse proxy to check access</a> before forwarding the request. Keep the agent’s backend port private. If your agent box is only reachable on a private network, you’ll still need a <a href="../knocker-vs-tailscale/">route to that network</a>.</p>
+
+				<h2>Check on a run from your phone</h2>
+				<ol>
+					<li>Give the phone a separate Knocker key. Disable remote grants for that key and set its maximum duration to match the task.</li>
+					<li>From the network you’ll use, <a href="../../#clients">open a Knocker client</a> and request 600 seconds. Keep automatic renewal off for a one-time visit.</li>
+					<li>Sign in to the dashboard with your own account. Review the run and approve only the actions you intended.</li>
+				</ol>
+				<p>Keep the Knocker key out of agent prompts, repository files and run logs. Leave device pairing and command approvals enabled. An IP grant can extend to other people sharing your public address.</p>
+
+				<h2>Test a reconnect after expiry</h2>
+				<p>A proxy can check a new HTTP request or a WebSocket handshake. An <a href="https://nginx.org/en/docs/http/websocket.html">established WebSocket</a> can stay open beyond the grant. After the timer ends, try a separate new connection and verify it is denied.</p>
+				<p>If an active session must end at a deadline, enforce that in the dashboard or proxy as well. Closing the dashboard does not necessarily stop a running job.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>

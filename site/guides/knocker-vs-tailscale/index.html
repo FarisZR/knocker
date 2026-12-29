@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0e0d09" />
+		<title>Knocker vs Tailscale for homelab access</title>
+		<meta name="description" content="Decide whether you need a private network or a temporary IP allowlist. Compare reachability, encryption, shared Wi-Fi and everyday client use." />
+		<link rel="canonical" href="https://knocker.fariszr.com/guides/knocker-vs-tailscale/" />
+		<meta property="og:url" content="https://knocker.fariszr.com/guides/knocker-vs-tailscale/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Knocker" />
+		<meta property="og:title" content="Knocker or Tailscale for your homelab?" />
+		<meta property="og:description" content="Decide whether you need a private network or a temporary IP allowlist. Compare reachability, encryption, shared Wi-Fi and everyday client use." />
+		<meta property="og:image" content="https://knocker.fariszr.com/knocker-v2.png" />
+		<meta property="og:image:alt" content="Knocker. Your apps, one knock away. Access control without a VPN." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="../../knocker-icon.svg" />
+		<link rel="preload" href="../../Inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="../../landing.css" />
+		<link rel="stylesheet" href="../guide.css" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebPage",
+				"@id": "https://knocker.fariszr.com/guides/knocker-vs-tailscale/#page",
+				"url": "https://knocker.fariszr.com/guides/knocker-vs-tailscale/",
+				"name": "Knocker or Tailscale for your homelab?",
+				"description": "Decide whether you need a private network or a temporary IP allowlist. Compare reachability, encryption, shared Wi-Fi and everyday client use.",
+				"inLanguage": "en",
+				"isPartOf": {
+					"@id": "https://knocker.fariszr.com/#website"
+				},
+				"about": {
+					"@id": "https://knocker.fariszr.com/#software"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="../../"><img src="../../knocker.svg" alt="Knocker" width="154" height="27" /></a>
+			<nav aria-label="Main">
+				<a href="../../#guides">All guides</a>
+				<a class="pill" href="../../#clients">Install Knocker</a>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<h1>Knocker or Tailscale <em>for your homelab?</em></h1>
+				<p>Choose Knocker when your service is reachable and you want to let an IP in for a limited time. Choose Tailscale when you need a private route between devices or want access decisions tied to users and devices.</p>
+
+				<h2>What happens when you connect?</h2>
+				<p>With Knocker, you send an authenticated request to your own server. Your firewall or reverse proxy then admits traffic from that IP. Your app keeps its normal network path, so use HTTPS or the service’s own secure protocol.</p>
+				<p>Tailscale creates an encrypted network between devices. It tries a direct connection and can use a relay when a direct path is unavailable. <a href="https://tailscale.com/docs/reference/connection-types">Both paths use end-to-end encryption</a>.</p>
+
+				<h2>Three common setups</h2>
+				<dl>
+					<dt>A media server at a public HTTPS address</dt>
+					<dd>Knock from your phone, then use the regular TV app if both reach the server from the same public IP. No VPN client needs to stay connected on the TV.</dd>
+					<dt>A NAS with a private address behind carrier-grade NAT</dt>
+					<dd>Tailscale can give your laptop a route home. A <a href="https://tailscale.com/docs/features/subnet-routers">subnet router</a> can also reach a NAS that can’t run Tailscale itself. Knocker alone can’t create that route.</dd>
+					<dt>Several people on the same guest network</dt>
+					<dd>A shared IP may admit everyone behind it. If only one laptop should reach an admin panel, use device-level controls and keep the panel’s own authentication.</dd>
+				</dl>
+
+				<h2>Do I have to switch everything?</h2>
+				<p>You can keep a private network for administration and use Knocker on a separately reachable service for everyday access. For example, leave your hypervisor on Tailscale and use a temporary IP grant for your <a href="../game-server-allowlist/">game server</a>.</p>
+				<p>Start with <a href="../access-without-vpn/">one self-hosted app</a> and check access from a second network before changing anything else.</p>
+			</article>
+		</main>
+		<footer>
+			<a href="../../#guides">All Knocker guides</a>
+			<a href="../../">Knocker home</a>
+		</footer>
+	</body>
+</html>
